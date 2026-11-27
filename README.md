@@ -91,7 +91,7 @@ docker build -t sketchroom .
 docker run -p 1234:1234 -v sketchroom-data:/data sketchroom
 ```
 
-The Dockerfile is provided but has **not been built or run locally**.
+CI builds the image, starts a container with a named volume and checks that it serves the app and can write its database to `/data` (the `docker` job in `.github/workflows/ci.yml`).
 
 ## Scripts
 

@@ -19,6 +19,7 @@ COPY server/package.json server/
 RUN npm ci --omit=dev --workspace server && npm cache clean --force
 COPY server/src server/src
 COPY --from=build /app/client/dist client/dist
+RUN mkdir /data && chown node:node /data
 VOLUME /data
 EXPOSE 1234
 USER node
